@@ -7252,7 +7252,7 @@ public async Task<IActionResult> AddEditDabitNoteSale(
                 @DabitNoteSaleDetails = @DabitNoteSaleDetails";
 
                 var result = await context
-                    .Set<ApiResponse>()
+                    .Set<ApiResponseDabitNote>()
                     .FromSqlRaw(sql, parameters)
                     .ToListAsync();
 
@@ -7306,6 +7306,7 @@ public async Task<IActionResult> GetDabitNotesByCompanyId(int companyId)
                             SaleInvoiceId = GetInt(reader, "SaleInvoiceId"),
                             InvoiceHeading = GetString(reader, "InvoiceHeading"),
                             InvoiceHeadingInt = GetInt(reader, "InvoiceHeadingInt"),
+                            DabitNoteTypeOfSale = GetString(reader, "DabitNoteTypeOfSale"),
                             CompanyId = GetInt(reader, "CompanyId"),
                             InvoiceNo = GetString(reader, "InvoiceNo"),
                             InvoiceDate = GetDateTime(reader, "InvoiceDate") ?? DateTime.MinValue,
@@ -7933,6 +7934,7 @@ public async Task<IActionResult> GetDabitNotesByCompanyId(int companyId)
                             InvoiceHeading = h.InvoiceHeading,
                             TypeOfPurchase = h.TypeOfPurchase,
                             InvoiceHeadingInt = h.InvoiceHeadingInt,
+                            TypeOfSale = h.TypeOfSale,
                             CompanyId = h.CompanyId,
                             InvoiceNo = h.InvoiceNo,
                             InvoiceDate = h.InvoiceDate,
@@ -9275,6 +9277,141 @@ public async Task<IActionResult> GetDabitNotesByCompanyId(int companyId)
                 });
             }
         }
+
+
+
+
+        [HttpGet("CheckSaleInvoiceNo/{companyId}/{invoiceNo}/{saleInvoiceId}")]
+        public async Task<IActionResult> CheckSaleInvoiceNo(
+            int companyId,
+            string invoiceNo,
+            int saleInvoiceId = 0)
+        {
+            try
+            {
+                // Decode invoice number
+                invoiceNo = Uri.UnescapeDataString(invoiceNo ?? "").Trim();
+
+                var result = await context.Set<CheckResponse>()
+                    .FromSqlInterpolated($@"
+                EXEC dbo.sp_CheckSaleInvoiceNo
+                    @CompanyId = {companyId},
+                    @InvoiceNo = {invoiceNo},
+                    @SaleInvoiceId = {saleInvoiceId}
+            ")
+                    .AsNoTracking()
+                    .ToListAsync();
+
+                var response = result.FirstOrDefault();
+
+                return Ok(new
+                {
+                    success = true,
+                    isExists = response?.IsExists ?? false,
+                    message = response?.IsExists == true
+                        ? "Invoice No already exists for this company."
+                        : "Invoice No is available."
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = ex.InnerException?.Message ?? ex.Message
+                });
+            }
+        }
+
+
+
+
+        [HttpGet("CheckCreditNoteForPurchaseNo/{companyId}/{invoiceNo}/{creditNoteForPurchaseId}")]
+        public async Task<IActionResult> CheckCreditNoteForPurchaseNo(
+            int companyId,
+            string invoiceNo,
+            int creditNoteForPurchaseId = 0)
+        {
+            try
+            {
+                // Decode URL-encoded invoice number
+                invoiceNo = Uri.UnescapeDataString(invoiceNo ?? "").Trim();
+
+                var result = await context
+                    .Set<CheckResponse>()
+                    .FromSqlInterpolated($@"
+                EXEC dbo.sp_CheckCreditNoteForPurchaseNo
+                    @CompanyId = {companyId},
+                    @InvoiceNo = {invoiceNo},
+                    @CreditNoteForPurchaseId = {creditNoteForPurchaseId}
+            ")
+                    .AsNoTracking()
+                    .ToListAsync();
+
+                var response = result.FirstOrDefault();
+
+                return Ok(new
+                {
+                    success = true,
+                    isExists = response?.IsExists ?? false,
+                    message = response?.IsExists == true
+                        ? "Credit Note No already exists for this company."
+                        : "Credit Note No is available."
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = ex.InnerException?.Message ?? ex.Message
+                });
+            }
+        }
+
+        [HttpGet("CheckDabitNoteNo/{companyId}/{invoiceNo}/{dabitNoteId}")]
+        public async Task<IActionResult> CheckDabitNoteNo(
+     int companyId,
+     string invoiceNo,
+     int dabitNoteId = 0)
+        {
+            try
+            {
+                // Decode any URL-encoded invoice number
+                invoiceNo = Uri.UnescapeDataString(invoiceNo ?? "").Trim();
+
+                var result = await context
+                    .Set<CheckResponse>()
+                    .FromSqlInterpolated($@"
+                EXEC dbo.sp_CheckDabitNoteNo
+                    @CompanyId = {companyId},
+                    @InvoiceNo = {invoiceNo},
+                    @DabitNoteId = {dabitNoteId}
+            ")
+                    .AsNoTracking()
+                    .ToListAsync();
+
+                var response = result.FirstOrDefault();
+
+                return Ok(new
+                {
+                    success = true,
+                    isExists = response?.IsExists ?? false,
+                    message = response?.IsExists == true
+                        ? "Debit Note No already exists for this company."
+                        : "Debit Note No is available."
+                });
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(new
+                {
+                    success = false,
+                    message = ex.InnerException?.Message ?? ex.Message
+                });
+            }
+        }
+
 
     }
 

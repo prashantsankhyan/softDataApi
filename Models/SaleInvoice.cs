@@ -215,7 +215,18 @@ public class ApiResponse
 {
     public int Success { get; set; }
     public string? Message { get; set; }
-    public int SaleInvoiceId { get; set; }
+    //public int? DabitNoteId { get; set; }
+    public int? SaleInvoiceId { get; set; }
+   
+}
+
+public class ApiResponseDabitNote
+{
+    public int Success { get; set; }
+    public string? Message { get; set; }
+    public int? DabitNoteId { get; set; }
+    //public int? SaleInvoiceId { get; set; }
+
 }
 
 

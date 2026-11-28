@@ -109,6 +109,7 @@ public class CraditNoteForPurchaseByCompanyIdDto
         public string? InvoiceHeading { get; set; }
         public int? InvoiceHeadingInt { get; set; }
 
+        public string? TypeOfSale { get; set; }
         public string? TypeOfPurchase { get; set; }
         public int? CompanyId { get; set; }
         public string? InvoiceNo { get; set; }
@@ -207,6 +208,13 @@ public class CraditNoteForPurchaseByCompanyIdDto
         public int? SaleInvoiceId { get; set; }
         public string? InvoiceHeading { get; set; }
         public int? InvoiceHeadingInt { get; set; }
+
+      
+
+
+        public string? TypeOfSale { get; set; }
+
+        
 
         public string? TypeOfPurchase { get; set; }
 

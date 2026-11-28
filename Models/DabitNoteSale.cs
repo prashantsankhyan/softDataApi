@@ -114,6 +114,10 @@ public class DabitNoteSaleDto
         public int SaleInvoiceId { get; set; }
         public string? InvoiceHeading { get; set; }
         public int InvoiceHeadingInt { get; set; }
+
+        public string? DabitNoteTypeOfSale { get; set; }
+
+        
         public int CompanyId { get; set; }
         public string? InvoiceNo { get; set; }
         public DateTime InvoiceDate { get; set; }

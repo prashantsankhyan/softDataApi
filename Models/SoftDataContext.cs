@@ -99,6 +99,9 @@ public partial class SoftDataContext : DbContext
 
     public DbSet<ApiResponse> ApiResponses { get; set; }
 
+    public DbSet<ApiResponseDabitNote> ApiResponseDabitNote { get; set; }
+    public DbSet<CheckResponse> CheckResponse { get; set; }
+
     public DbSet<PurchaseInvoiceApiResponse> PurchaseInvoiceApiResponses { get; set; }
     public DbSet<CraditNoteForPurchaseApiResponse>CraditNoteForPurchaseApiResponses{ get; set; } = null!;
 
@@ -744,6 +747,8 @@ public partial class SoftDataContext : DbContext
         modelBuilder.Entity<ItemMasterListDto>().HasNoKey();
         modelBuilder.Entity<DbMessageDto>().HasNoKey();
         modelBuilder.Entity<ApiResponse>().HasNoKey();
+        modelBuilder.Entity<ApiResponseDabitNote>().HasNoKey();
+        modelBuilder.Entity<CheckResponse>().HasNoKey();
 
         modelBuilder.Entity<PurchaseInvoiceApiResponse>().HasNoKey();
         modelBuilder.Entity<CraditNoteForPurchaseApiResponse>()
